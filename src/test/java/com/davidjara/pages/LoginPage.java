@@ -8,12 +8,14 @@ public class LoginPage {
     private final Locator usernameInput;
     private final Locator passwordInput;
     private final Locator loginButton;
+    private final Locator errorMessage;
 
     public LoginPage(Page page) {
         this.page = page;
         this.usernameInput = page.getByTestId("username");
         this.passwordInput = page.getByTestId("password");
         this.loginButton = page.getByTestId("login-button");
+        this.errorMessage = page.getByTestId("error");
     }
 
     public void navigate() {
@@ -24,5 +26,9 @@ public class LoginPage {
         usernameInput.fill(username);
         passwordInput.fill(password);
         loginButton.click();
+    }
+
+    public Locator getErrorMessage() {
+        return errorMessage;
     }
 }
