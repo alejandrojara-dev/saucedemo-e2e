@@ -1,26 +1,17 @@
 package com.davidjara.tests;
 
 import com.davidjara.pages.LoginPage;
-import com.microsoft.playwright.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
-public class LoginTest {
-    private Playwright playwright;
-    private Browser browser;
-    private Page page;
+public class LoginTest extends BaseTest {
     private LoginPage loginPage;
 
-
     @BeforeEach
-    public void setUp() {
-        playwright = Playwright.create();
-        playwright.selectors().setTestIdAttribute("data-test");
-        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
-        page = browser.newPage();
+    public void setUpPages() {
         loginPage = new LoginPage(page);
     }
 
@@ -43,11 +34,5 @@ public class LoginTest {
         loginPage.navigate();
         loginPage.login("standard_user", "123456");
         assertThat(loginPage.getErrorMessage()).hasText("Epic sadface: Username and password do not match any user in this service");
-    }
-
-    @AfterEach
-    public void tearDown(){
-        browser.close();
-        playwright.close();
     }
 }
