@@ -9,7 +9,10 @@ import com.davidjara.pages.LoginPage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
+
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CheckoutTest extends BaseTest{
     private InventoryPage inventoryPage;
@@ -39,6 +42,22 @@ public class CheckoutTest extends BaseTest{
         checkoutInfoPage.continueToOverview();
         checkoutOverviewPage.finish();
         assertThat(checkoutCompletePage.getCompleteHeader()).hasText("Thank you for your order!");
+    }
+
+    @Test
+    void shouldCalculateOrderTotalCorrectly(){
+        inventoryPage.addToCart("Sauce Labs Backpack");
+        inventoryPage.addToCart("Sauce Labs Bike Light");
+        inventoryPage.goToCart();
+        cartPage.checkout();
+        checkoutInfoPage.fillInfo("David", "Jara", "EC1234");
+        checkoutInfoPage.continueToOverview();
+        BigDecimal itemTotal = checkoutOverviewPage.getItemTotal();
+        BigDecimal tax = checkoutOverviewPage.getTax();
+        BigDecimal total = checkoutOverviewPage.getTotal();
+        assertEquals(0, itemTotal.compareTo(new BigDecimal("39.98")), "Item total should equal the sum of the product prices");
+        BigDecimal expectedTotal = itemTotal.add(tax);
+        assertEquals(0, total.compareTo(expectedTotal), "Total should equal item total plus tax");
     }
 
 }
