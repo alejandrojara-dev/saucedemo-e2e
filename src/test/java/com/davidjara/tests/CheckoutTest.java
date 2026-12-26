@@ -8,6 +8,8 @@ import com.davidjara.pages.CheckoutOverviewPage;
 import com.davidjara.pages.LoginPage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.math.BigDecimal;
 
@@ -58,6 +60,21 @@ public class CheckoutTest extends BaseTest{
         assertEquals(0, itemTotal.compareTo(new BigDecimal("39.98")), "Item total should equal the sum of the product prices");
         BigDecimal expectedTotal = itemTotal.add(tax);
         assertEquals(0, total.compareTo(expectedTotal), "Total should equal item total plus tax");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            " '', Jara, EC1234, Error: First Name is required ",
+            " David, '', EC1234, Error: Last Name is required",
+            "David, Jara, '', Error: Postal Code is required "
+    })
+    void shouldShowErrorForMissingInfo(String firstName, String lastName, String postalCode, String errorMessage){
+        inventoryPage.addToCart("Sauce Labs Backpack");
+        inventoryPage.goToCart();
+        cartPage.checkout();
+        checkoutInfoPage.fillInfo(firstName, lastName, postalCode);
+        checkoutInfoPage.continueToOverview();
+        assertThat(checkoutInfoPage.getErrorAlert()).hasText(errorMessage);
     }
 
 }
