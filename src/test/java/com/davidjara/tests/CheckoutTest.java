@@ -70,7 +70,6 @@ public class CheckoutTest extends BaseTest{
     })
     void shouldShowErrorForMissingInfo(String firstName, String lastName, String postalCode, String errorMessage){
         inventoryPage.addToCart("Sauce Labs Backpack");
-        inventoryPage.addToCart("Sauce Labs Bike Light");
         inventoryPage.goToCart();
         cartPage.checkout();
         checkoutInfoPage.fillInfo(firstName, lastName, postalCode);
