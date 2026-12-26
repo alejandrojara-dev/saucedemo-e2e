@@ -1,6 +1,11 @@
 package com.davidjara.tests;
 
-import com.davidjara.pages.*;
+import com.davidjara.pages.CartPage;
+import com.davidjara.pages.CheckoutCompletePage;
+import com.davidjara.pages.CheckoutInfoPage;
+import com.davidjara.pages.InventoryPage;
+import com.davidjara.pages.CheckoutOverviewPage;
+import com.davidjara.pages.LoginPage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

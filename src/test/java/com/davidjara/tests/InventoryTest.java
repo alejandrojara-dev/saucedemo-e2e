@@ -2,7 +2,6 @@ package com.davidjara.tests;
 
 import com.davidjara.pages.InventoryPage;
 import com.davidjara.pages.LoginPage;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
