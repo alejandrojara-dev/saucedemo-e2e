@@ -9,12 +9,11 @@ import org.junit.jupiter.api.Test;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class InventoryTest extends BaseTest {
-    private LoginPage loginPage;
     private InventoryPage inventoryPage;
 
     @BeforeEach
     public void setUpPages() {
-        loginPage = new LoginPage(page);
+        LoginPage loginPage = new LoginPage(page);
         loginPage.navigate();
         loginPage.login("standard_user", "secret_sauce");
         inventoryPage = new InventoryPage(page);

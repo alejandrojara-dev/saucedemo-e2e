@@ -7,11 +7,13 @@ public class InventoryPage {
     private final Page page;
     private final Locator titleText;
     private final Locator cartBadge;
+    private final Locator cartButton;
 
     public InventoryPage(Page page) {
         this.page = page;
         this.titleText = page.getByTestId("title");
         this.cartBadge = page.getByTestId("shopping-cart-badge");
+        this.cartButton = page.getByTestId("shopping-cart-link");
     }
 
     public void addToCart(String productName){
@@ -20,6 +22,10 @@ public class InventoryPage {
 
         Locator addProductButton = page.getByTestId(testId);
         addProductButton.click();
+    }
+
+    public void goToCart(){
+        cartButton.click();
     }
 
     public Locator getTitleText() {
