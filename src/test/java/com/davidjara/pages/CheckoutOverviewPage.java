@@ -8,16 +8,16 @@ import java.math.BigDecimal;
 public class CheckoutOverviewPage {
     private final Page page;
     private final Locator finishButton;
-    private final Locator itemTotalText;
-    private final Locator taxText;
-    private final Locator totalText;
+    private final Locator itemTotalLabel;
+    private final Locator taxLabel;
+    private final Locator totalLabel;
 
     public CheckoutOverviewPage(Page page) {
         this.page = page;
         this.finishButton = page.getByTestId("finish");
-        this.itemTotalText = page.getByTestId("subtotal-label");
-        this.taxText = page.getByTestId("tax-label");
-        this.totalText = page.getByTestId("total-label");
+        this.itemTotalLabel = page.getByTestId("subtotal-label");
+        this.taxLabel = page.getByTestId("tax-label");
+        this.totalLabel = page.getByTestId("total-label");
     }
 
     public void finish(){
@@ -31,14 +31,14 @@ public class CheckoutOverviewPage {
     }
 
     public BigDecimal getItemTotal(){
-        return parseAmount(itemTotalText);
+        return parseAmount(itemTotalLabel);
     }
 
     public BigDecimal getTax(){
-        return parseAmount(taxText);
+        return parseAmount(taxLabel);
     }
 
     public BigDecimal getTotal(){
-        return parseAmount(totalText);
+        return parseAmount(totalLabel);
     }
 }
