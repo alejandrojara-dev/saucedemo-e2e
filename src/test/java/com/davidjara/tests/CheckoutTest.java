@@ -78,4 +78,17 @@ public class CheckoutTest extends BaseTest{
         assertThat(checkoutInfoPage.getErrorAlert()).hasText(errorMessage);
     }
 
+    @Test
+    void shouldLeaveCartEmptyAfterPurchase(){
+        goToCheckoutWith("Sauce Labs Backpack");
+        checkoutInfoPage.fillInfo("David", "Jara", "EC1234");
+        checkoutInfoPage.continueToOverview();
+        checkoutOverviewPage.finish();
+        assertThat(checkoutCompletePage.getCompleteHeader()).hasText("Thank you for your order!");
+        checkoutCompletePage.goBackToProducts();
+        assertThat(inventoryPage.getCartBadge()).isHidden();
+        inventoryPage.goToCart();
+        assertThat(cartPage.getItemNames()).hasCount(0);
+    }
+
 }
