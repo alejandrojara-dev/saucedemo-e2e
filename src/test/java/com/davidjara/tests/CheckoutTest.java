@@ -35,11 +35,17 @@ public class CheckoutTest extends BaseTest{
         checkoutCompletePage = new CheckoutCompletePage(page);
     }
 
-    @Test
-    void shouldCompletePurchase(){
-        inventoryPage.addToCart("Sauce Labs Backpack");
+    private void goToCheckoutWith(String... products){
+        for (String product : products){
+            inventoryPage.addToCart(product);
+        }
         inventoryPage.goToCart();
         cartPage.checkout();
+    }
+
+    @Test
+    void shouldCompletePurchase(){
+        goToCheckoutWith("Sauce Labs Backpack");
         checkoutInfoPage.fillInfo("David", "Jara", "EC1234");
         checkoutInfoPage.continueToOverview();
         checkoutOverviewPage.finish();
@@ -48,10 +54,7 @@ public class CheckoutTest extends BaseTest{
 
     @Test
     void shouldCalculateOrderTotalCorrectly(){
-        inventoryPage.addToCart("Sauce Labs Backpack");
-        inventoryPage.addToCart("Sauce Labs Bike Light");
-        inventoryPage.goToCart();
-        cartPage.checkout();
+        goToCheckoutWith("Sauce Labs Backpack","Sauce Labs Bike Light");
         checkoutInfoPage.fillInfo("David", "Jara", "EC1234");
         checkoutInfoPage.continueToOverview();
         BigDecimal itemTotal = checkoutOverviewPage.getItemTotal();
@@ -69,9 +72,7 @@ public class CheckoutTest extends BaseTest{
             "David, Jara, '', Error: Postal Code is required "
     })
     void shouldShowErrorForMissingInfo(String firstName, String lastName, String postalCode, String errorMessage){
-        inventoryPage.addToCart("Sauce Labs Backpack");
-        inventoryPage.goToCart();
-        cartPage.checkout();
+        goToCheckoutWith("Sauce Labs Backpack");
         checkoutInfoPage.fillInfo(firstName, lastName, postalCode);
         checkoutInfoPage.continueToOverview();
         assertThat(checkoutInfoPage.getErrorAlert()).hasText(errorMessage);
