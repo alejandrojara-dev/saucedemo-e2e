@@ -21,4 +21,8 @@ public class CartPage {
     public void checkout(){
         checkoutButton.click();
     }
+
+    public Locator getCheckoutButton() {
+        return checkoutButton;
+    }
 }
